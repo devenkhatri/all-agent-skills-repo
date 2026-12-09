@@ -20,6 +20,8 @@ Run all stages in one shot. One input in, complete multi-channel deliverables ou
 ## Key Features
 
 - **Multi-Platform Native Content**: Tailors the tone, structure, hook, and CTAs for each specific platform's algorithm and community norms.
+- **Source-First Visual Inclusion**: When given an article/blog URL, GitHub repository, or video file/URL, automatically extracts real diagrams, screenshots, and face-free video frames into `assets/` (plus a channel attachment map in `assets/media-guide.md`) and embeds them into `cover.svg` and carousel slides whenever available.
+- **Rich Hyperframes Motion Graphics**: Instructs Stage 4 to layer abundant, topic-relevant GSAP motion graphics across every slide in `{slug}-hyperframes.mp4` (animated workflow connectors, screenshot callout highlights, stat roll-ups, staggered reveals, and kinetic accents) rather than a bare slideshow.
 - **Strict Zero Markdown Formatting**: Social platforms (LinkedIn, Instagram, Twitter, Facebook) do not render markdown. Raw markdown characters (`**bold**`, `*italic*`, `### headings`, `[links](url)`, `---`) display as distracting clutter. All generated post files contain **100% clean, copy-paste ready text** using natural spacing, line breaks, and emojis.
 - **Folder Continuation Mode**: Pass an existing folder path/name as the argument. The pipeline automatically scans existing files, extracts context, identifies missing channels, and generates only the missing deliverables directly into that folder without overwriting existing files.
 - **Automatic Tone Inference**: Detects educational, urgent, or inspirational tone and aligns voice and CTAs across all channels.
@@ -43,6 +45,9 @@ All deliverables are saved in a unified folder:
 
 ```
 YYYYMMDD-HHMM/ (or existing folder)
+├── assets/                  # Optional: extracted images/screenshots from article, repo, or video
+│   ├── media-guide.md       # Asset inventory & per-platform attachment recommendations
+│   └── ...                  # Curated PNG/JPG/SVG visuals
 ├── linkedin-post.md         # LinkedIn post (hook + body + soft CTA + repost/follow + hashtags)
 ├── cover.svg                # 1200×627 LinkedIn cover (1.91:1, central safe zone)
 ├── cover-prompt.md          # Detailed prompt for Midjourney / DALL-E / Flux
@@ -62,6 +67,7 @@ YYYYMMDD-HHMM/ (or existing folder)
 
 | File | What it is | How to use it |
 |---|---|---|
+| `assets/*`, `assets/media-guide.md` | Curated visuals extracted from input article, GitHub repo, or video + attachment map | Embedded in `cover.svg` and `slides/`; attach to LinkedIn, Skool, Twitter, Facebook |
 | `linkedin-post.md` | Mobile-optimized LinkedIn post with hook under 8 words, CTAs, and hashtags | Copy-paste directly into LinkedIn feed |
 | `cover.svg` | 1200×627 cover image with core insight and safe margins | Open in browser or import into Figma / Canva |
 | `cover-prompt.md` | AI-image generator prompt with styles, colors, and constraints | Paste into Midjourney / DALL-E / Flux |
@@ -80,15 +86,17 @@ YYYYMMDD-HHMM/ (or existing folder)
 
 ## Operational Modes
 
-### Mode 1: New Topic (From Scratch)
+### Mode 1: New Topic, Article, Repo, or Video (From Scratch)
 
-When given a topic or outline:
+When given a topic, article URL, GitHub repo, or video:
 ```bash
 /content-pipeline "Using Claude Code worktree mode to parallelize bug fixing"
+/content-pipeline https://github.com/owner/repo
 ```
 1. Computes timestamp `TS = YYYYMMDD-HHMM` and creates a new folder.
-2. Generates all 8 stages sequentially.
-3. Delivers a complete, ready-to-publish content suite.
+2. If an article, GitHub repo, or video is provided, extracts usable visuals into `assets/` and writes `assets/media-guide.md`.
+3. Generates all 8 stages sequentially, embedding extracted visuals into `cover.svg` and `/carousel-creator` slides whenever available.
+4. Delivers a complete, ready-to-publish content suite.
 
 ### Mode 2: Existing Folder (Fill Missing Channels)
 

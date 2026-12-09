@@ -719,18 +719,22 @@ Renders each SVG slide as a high-resolution PNG (2160 px wide), applies an alter
 
 #### 2. Motion Graphics Specification
 
-Every Hyperframes video must incorporate dynamic, agency-grade motion graphics:
+Every Hyperframes video must incorporate **abundant, topic-relevant, agency-grade motion graphics** — never settle for a bare Ken Burns zoom with only a progress bar and slide counter. Every slide/beat (`5.0s` default window) must layer **at least 2–3 distinct, content-specific animated motion graphics** synchronized via GSAP (`window.__timelines['carousel']`) while keeping the bottom caption zone (`bottom: 120px–220px`) unobstructed and maintaining `>= 4.5:1` contrast:
 
-- **Top Progress Bar:**
-  A continuous gradient progress bar (`linear-gradient(90deg, #38BDF8, #818CF8, #C084FC)`) at the top of the canvas animating from 0% to 100% across the entire video runtime, giving viewers a clear visual pacing anchor.
-- **Slide & Section Badges:**
-  Translucent glassmorphism pill badges (`SLIDE 01 / 07`, `02 / PRO TIP`, `KEY TAKEAWAY`) positioned in the upper corner with subtle slide-in (`y: -10` to `0`) and fade entrances (`0.4s` duration, `power2.out` easing).
-- **Animated Callout & Stat Cards:**
-  On key value slides, display animated cards for key metrics (e.g., `+240% Growth`, `3-Step Framework`) with pop-in scale animations (`scale: 0.85` to `1.0`, `back.out(1.5)`).
-- **Kinetic Accent Elements:**
-  Animated underline reveals, pulse highlights on key numbers, and glowing border effects synchronized to slide transitions.
-- **GSAP Timeline Coordination:**
-  All motion graphic elements are orchestrated via GSAP timelines (`window.__timelines['carousel']`), ensuring crisp hardware-accelerated rendering frame-by-frame.
+- **Top Progress Bar & Section Context Badges:**
+  A continuous gradient progress bar (`linear-gradient(90deg, #38BDF8, #818CF8, #C084FC)`) across the full runtime plus translucent glassmorphism pill badges (`SLIDE 01 / 07`, `ARCHITECTURE`, `PRO TIP`, `KEY TAKEAWAY`) with crisp slide-in entrances (`y: -10` to `0`, `0.4s`, `power2.out`).
+- **Animated Workflow & Architecture Connectors:**
+  On process, pipeline, or system-design slides, animate glowing step nodes, directional arrows, and dashed data-packet paths (`strokeDashoffset` animations) connecting concepts sequentially.
+- **Source Visual Callout Highlights:**
+  When displaying extracted UI screenshots, code, or diagrams from `assets/`, layer animated bounding boxes, glowing focus rings, pointer arrows, and floating label pills calling out the exact UI element, command, or architecture block being explained.
+- **Dynamic Stat Counters & Chart Fills:**
+  On metric/benchmark slides, animate numeric roll-ups (`0 → 87%`, `3× faster`), progress rings, and bar-chart fills alongside pop-in callout cards (`scale: 0.85` to `1.0`, `back.out(1.5)`).
+- **Staggered Card, Checklist & Code Reveals:**
+  Sequentially animate numbered badges, `✓` / `✕` comparison stamps, bullet cards, and code/terminal line-highlight sweeps timed to the slide's reading cadence or voiceover beats.
+- **Kinetic Typography & Micro-Accents:**
+  Animated highlighter sweeps behind key words, kinetic underlines, floating tool/concept chips, and subtle ambient grid/glow parallax synchronized to slide transitions.
+- **Custom Hyperframes Composition Overlays:**
+  Because `export-carousel-hyperframes.zsh`'s baseline template only renders Ken Burns + progress bar + slide badge, build or extend a custom Hyperframes `index.html` + GSAP timeline (rendered via `npx -y hyperframes render`, preserving `5.0s` constant pace) whenever adding per-slide motion graphic overlays, connectors, and screenshot callouts.
 
 ---
 
@@ -956,7 +960,7 @@ Before finalizing, verify:
 
 **Hyperframes & Video Pacing:**
 - [ ] Hyperframes video maintains uniform pace (`5.0` s/slide default) regardless of slide count (never sped up for more slides)
-- [ ] Dynamic **motion graphics** integrated (top progress bar, animated slide badges, callout cards, smooth GSAP easing)
+- [ ] **Abundant, topic-relevant motion graphics** integrated across every slide/beat (at least 2–3 content-specific GSAP elements per slide: top progress bar, section badges, animated workflow connectors, screenshot callout highlights, stat roll-ups, staggered reveals, kinetic text accents) without obscuring captions or speeding up the 5.0s/slide pace
 - [ ] **Proper captions** added (high-contrast frosted translucent pill, active word highlighting, mobile safe-zone positioning)
 - [ ] Relevant **B-roll from free, copyright-free sources on the internet** (Pexels, Pixabay, Mixkit, Coverr) added without watermarks
 - [ ] B-roll clips saved in `YYYYMMDD-HHMMSS/assets/broll/` and documented in `credits.md`
@@ -1025,7 +1029,7 @@ Always optimize for:
 - **Always use a different background color for each slide** within a harmonious palette family
 - **When the input is a video, use screenshots without faces wherever relevant** (highlighting software UI, code, diagrams, and workflows)
 - **Before you edit, watch the whole video and tell me what can be done better** — always analyze the entire video and provide improvement recommendations before making cuts or slides
-- **Add motion graphics and proper captions** — integrate dynamic progress indicators, slide badges, callouts, and high-contrast captions with keyword highlighting
+- **Add lots of relevant motion graphics and proper captions** — layer 2–3+ topic-specific GSAP animations per slide (workflow connectors, screenshot callout highlights, stat roll-ups, staggered card/code reveals, kinetic typography, progress bar, slide badges) alongside high-contrast captions with keyword highlighting
 - **Add B-roll from free, copyright-free sources on the internet** — source watermark-free footage from Pexels, Pixabay, Mixkit, or Coverr to enhance visual pacing
 - **Add user's latest cloned voice from ElevenLabs as voiceover** — keep background music on low volume (10%) and ensure the cloned voice is crisp, prominent, and clearly audible throughout
 - **Maintain uniform, unhurried pacing for Hyperframes video (5.0s per slide default)** — never make the video faster when there are more slides

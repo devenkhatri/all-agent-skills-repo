@@ -310,6 +310,7 @@ Transform one idea into a complete multi-platform content package — a high-eng
 **Key Features:**
 
 - **Eight-stage multi-platform pipeline** — LinkedIn, cover image, Skool, carousel, Instagram, Twitter, YouTube, and Facebook.
+- **Source-first visual inclusion** — Automatically extracts usable diagrams, screenshots, and face-free video frames from input articles, GitHub repos, or videos into `assets/` and embeds them into `cover.svg` and carousel slides whenever available.
 - **Strict zero markdown formatting** — Avoids raw markdown (`**bold**`, `*italic*`, `### headings`, `---`, `[links](url)`) in post bodies so all copy is 100% clean and ready to paste into native social apps without formatting artifacts.
 - **Folder continuation mode** — Accepts an existing folder name/path as input, scans existing deliverables, extracts context, and generates only the missing channels directly into that folder.
 - **Tone inference** — Detects urgent / educational / inspirational and applies the right CTA voice across all stages.
@@ -327,8 +328,10 @@ Transform one idea into a complete multi-platform content package — a high-eng
 **Files:**
 ```
 content-pipeline/
-├── SKILL.md    # Main skill instructions (multi-platform workflow, folder mode, zero-markdown rules)
-└── README.md   # Documentation
+├── SKILL.md                   # Main skill instructions (multi-platform workflow, folder mode, zero-markdown rules)
+├── README.md                  # Documentation
+└── references/
+    └── source-media.md        # Source image extraction (article, GitHub repo, video) & SVG embed rules
 ```
 
 ---

@@ -1,7 +1,7 @@
 ---
 name: content-pipeline
-description: Repurpose one idea into a complete multi-platform content package (LinkedIn, Instagram, Twitter, YouTube, Facebook, Skool, cover image, and carousel) or fill missing channels in an existing content folder.
-argument-hint: [topic/idea OR existing-folder-path]
+description: Repurpose an idea, article URL, GitHub repo, or video into a complete multi-platform content package (LinkedIn, Instagram, Twitter, YouTube, Facebook, Skool, cover image, and carousel) — automatically extracting and including source images whenever available — or fill missing channels in an existing content folder.
+argument-hint: [topic/idea, article/GitHub/video URL, video file, OR existing-folder-path]
 ---
 
 # Content Pipeline
@@ -12,8 +12,10 @@ Transform one idea into a complete multi-platform content package — a high-eng
 
 1. **One Idea, Native Execution**: Never copy-paste identical text across platforms. Every channel has unique algorithms, formatting limits, and audience expectations.
 2. **Zero Extra Markdown Characters**: Social platforms (LinkedIn, Instagram, Twitter, Facebook) do NOT render markdown. Raw markdown syntax (`**bold**`, `*italic*`, `### headings`, `[links](url)`, `---`) displays as literal, ugly symbols when pasted. All generated copyable posts must be **100% clean and copy-paste ready**, using natural line breaks, standard capitalization, and emojis for emphasis. Files must never be wrapped in outer markdown code fences (` ```markdown `).
-3. **Folder Continuation & Missing Channel Detection**: If an existing folder path/name is provided as input, the pipeline inspects existing files in that folder, extracts the topic and context, identifies which channels are missing, and generates only the missing deliverables directly into that folder without overwriting existing files.
+3. **Folder Continuation & Missing Channel Detection**: If an existing folder path/name is provided as input, the pipeline inspects existing files in that folder (including any `assets/`), extracts the topic and context, identifies which channels are missing, and generates only the missing deliverables directly into that folder without overwriting existing files.
 4. **Autonomous Pipeline Execution**: Run all stages in sequence from a single input without pausing for intermediate permission prompts.
+5. **Source-First Visual Inclusion**: Whenever the input is (or references) an **article/blog URL**, **GitHub repository**, or **video file/URL**, always attempt to extract real, high-signal visuals (diagrams, UI/product screenshots, charts, code/terminal captures, or face-free video frames) into `assets/`. Embed those visuals into `cover.svg` and `/carousel-creator` slides, and map them in `assets/media-guide.md` for native social post attachments — while keeping all text post `.md` files 100% free of markdown image syntax (`![...](...)`). If no usable source images exist or extraction fails, fall back cleanly to pure vector SVG graphics without stalling.
+6. **Rich, Topic-Relevant Hyperframes Motion Graphics**: Every generated `{slug}-hyperframes.mp4` video must be packed with **abundant, content-specific motion graphics** synchronized via GSAP — never just static slides with a Ken Burns zoom and progress bar. Layer topic-relevant animated callouts, workflow connectors, stat counters, screenshot focus highlights, staggered card/bullet reveals, and kinetic typography accents across every slide while keeping captions and core text cleanly readable.
 
 ## When to Use This Skill
 
@@ -40,27 +42,29 @@ Trigger this skill when the user wants to:
 | Channel / Deliverable | Output File | Format & Style Highlights |
 |---|---|---|
 | **LinkedIn** | `linkedin-post.md` | Mobile hook (<8 words), re-hook, emojis at sentence ends, soft CTA, ♻️ Repost + ➕ Follow, 3–5 hashtags. Clean text, no markdown. |
-| **Cover Image** | `cover.svg` & `cover-prompt.md` | 1200×627 SVG (1.91:1) with central 1000×500 safe zone, hero insight text, `@devengoratela` branding + AI image prompt. |
+| **Cover Image** | `cover.svg` & `cover-prompt.md` | 1200×627 SVG (1.91:1) with central 1000×500 safe zone, hero insight text, `@devengoratela` branding, embedded source image (when available) + AI image prompt. |
 | **Skool Post** | `skool-post.md` | 30–40% shorter, casual peer-to-peer tone, no hashtags, tool/tip focus, prominent closing question. Clean text, no markdown. |
-| **Carousel** | `slides/`, `caption.md`, exports | 5–10 premium SVG slides (4:5 or 1:1), caption, PDF, MP4, and Hyperframes MP4 via `/carousel-creator`. |
+| **Carousel** | `slides/`, `caption.md`, exports | 5–10 premium SVG slides (4:5 or 1:1) embedding extracted source visuals when available, caption, PDF, MP4, and rich motion-graphics Hyperframes MP4 via `/carousel-creator`. |
 | **Instagram** | `instagram-post.md` | High-hook caption, clean spacing, emoji bullet points, save/share CTA, 10–15 hashtags at the bottom. Clean text, no markdown. |
 | **Twitter / X** | `twitter-post.md` | Single punchy tweet (<280 chars) PLUS a full numbered thread (`1/`, `2/`, ... `N/`) with follow/repost CTA. Clean text, no markdown. |
 | **YouTube** | `youtube.md` | 3 clickable title options, SEO video description with hook, chapters/timestamps placeholder, links, and tags. Clean text, no markdown. |
 | **Facebook** | `facebook-post.md` | Conversational storytelling/educational post, readable paragraphs, community discussion CTA, 0–2 hashtags. Clean text, no markdown. |
+| **Source Media** *(when available)* | `assets/`, `assets/media-guide.md` | Curated diagrams, screenshots, and face-free video frames extracted from the input article, GitHub repo, or video + channel attachment map. |
 
 ---
 
 ## Pipeline Overview
 
 ```
-[Topic / Idea] OR [Existing Folder Path]
+[Topic / Article / GitHub Repo / Video] OR [Existing Folder Path]
             │
             ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│ Step 0: Intake & Mode Selection                                        │
-│ • If folder path provided → inspect existing files, extract context,   │
-│   identify missing channels, and target existing folder                │
-│ • If topic/idea provided → compute TS = YYYYMMDD-HHMM, create folder   │
+│ Step 0: Intake, Source Media Extraction & Mode Selection               │
+│ • Mode A (folder path): inspect files + assets/, extract context,      │
+│   extract source images if URL/repo/video referenced & assets/ empty   │
+│ • Mode B (new input): compute TS = YYYYMMDD-HHMM, create folder,       │
+│   fetch article/repo/video content & extract usable images → assets/   │
 └────────────────────────────────────────────────────────────────────────┘
             │
             ├─────────────────────────────────────────────┐
@@ -110,6 +114,9 @@ All deliverables are saved in a unified folder. For new runs, the folder is `YYY
 
 ```
 YYYYMMDD-HHMM/ (or existing folder)
+├── assets/                  # Optional: extracted images/screenshots from article, repo, or video
+│   ├── media-guide.md       # Asset inventory & recommended per-platform image attachments
+│   └── ...                  # Curated PNG/JPG/SVG visuals (e.g., article-1.png, repo-arch.png, video-frame-1.png)
 ├── linkedin-post.md         # Stage 1: Full LinkedIn post (hook + body + CTAs + hashtags)
 ├── cover.svg                # Stage 2: 1200×627 SVG cover image (1.91:1)
 ├── cover-prompt.md          # Stage 2: Detailed prompt for Midjourney / DALL-E / Flux
@@ -146,7 +153,7 @@ Enforce these rules across **all text post files** (`linkedin-post.md`, `skool-p
 
 ## Workflow
 
-### Step 0: Intake & Mode Selection
+### Step 0: Intake, Source Media Extraction & Mode Selection
 
 Check the input argument:
 
@@ -155,27 +162,31 @@ Check the input argument:
 If the user provides an existing directory name or path (e.g., `20261027-1030` or `./20261027-1030` or an absolute folder path):
 
 1. **Inspect existing files** in the folder:
-   - Check presence of: `linkedin-post.md`, `cover.svg`, `cover-prompt.md`, `skool-post.md`, `slides/` / `caption.md`, `instagram-post.md`, `twitter-post.md`, `youtube.md`, `facebook-post.md`.
+   - Check presence of: `assets/`, `linkedin-post.md`, `cover.svg`, `cover-prompt.md`, `skool-post.md`, `slides/` / `caption.md`, `instagram-post.md`, `twitter-post.md`, `youtube.md`, `facebook-post.md`.
 2. **Extract source context**:
-   - Read the existing post files (prioritizing `linkedin-post.md` or `skool-post.md`) to extract:
+   - Read the existing post files (prioritizing `linkedin-post.md` or `skool-post.md`) and `assets/media-guide.md` (if present) to extract:
      - Core topic and primary insight
      - Key bullet points and supporting facts
      - Tone (urgent, educational, inspirational)
-     - Named tools, frameworks, and workflows
-3. **Determine missing channels**:
+     - Named tools, frameworks, workflows, and any referenced source URLs (article, GitHub repo, or video)
+3. **Check / extract source visuals**:
+   - If `assets/` already contains curated images, reuse them in any missing visual stages (`cover.svg`, Stage 4 carousel, and update `assets/media-guide.md` if missing).
+   - If `assets/` is missing/empty AND either the user provided a source URL/repo/video or existing files reference one, run **Source Media Extraction** below before generating missing stages.
+4. **Determine missing channels**:
    - Identify every file from the standard roster that is missing from the folder.
-4. **Target directory**:
+5. **Target directory**:
    - Set target directory to this existing folder. Do NOT create a new timestamped folder.
-5. **Execute only missing stages**:
+6. **Execute only missing stages**:
    - Generate only the missing deliverables directly into the existing folder.
    - Do NOT overwrite existing files unless the user explicitly requested regeneration.
 
-#### Mode B: New Topic / Idea Provided (Full Pipeline Run)
+#### Mode B: New Input Provided (Full Pipeline Run)
 
-If the user provides a topic or idea:
+If the user provides a topic, article/blog URL, GitHub repo URL/path, or video file/URL:
 
 1. **Intake parameters**:
-   - Topic / idea (required)
+   - Topic / idea (extracted from the article, GitHub README, video transcript/visuals, or user prompt)
+   - Source URL or file path (if article, GitHub repo, or video)
    - Key points / outline (2–5 bullet points; extract or infer if not provided)
    - Tone (default: "educational" unless topic implies urgency or controversy)
    - Tools / frameworks mentioned
@@ -183,7 +194,14 @@ If the user provides a topic or idea:
 2. **Folder creation**:
    - Compute timestamp `TS = YYYYMMDD-HHMM` from current date/time.
    - Target directory: `{cwd}/{TS}/`.
-3. **Run all stages** sequentially (Stages 1 through 8).
+3. **Source Media Extraction (Always Attempt for Article / GitHub Repo / Video)**:
+   - Whenever the input includes or points to an **article/web page**, **GitHub repository**, or **video file/URL**, load [references/source-media.md](references/source-media.md) and extract real visual assets before starting Stage 1:
+     - **Article / Web Page:** Parse `<article>` / `<main>` images and markdown `![alt](url)` (falling back to `og:image` / `twitter:image`), filter out tracking pixels, avatars, tiny icons (`< 200×150`), and ads, and download/normalize valid visuals to `{FOLDER_PATH}/assets/`.
+     - **GitHub Repository:** Fetch `README.md` (`main`/`master`) and inspect visual folders (`docs/`, `assets/`, `images/`, `screenshots/`), resolve relative/blob paths to raw URLs, filter out `shields.io` badges, CI badges, and contributor avatars, extract static PNG keyframes from demo GIFs when helpful, and save to `{FOLDER_PATH}/assets/`.
+     - **Video File / URL:** Download URL if needed (`yt-dlp`), sample timeline frames with `ffmpeg`, and extract 2–6 high-resolution **face-free** frames showing UI, code, terminal output, diagrams, or charts (cropping PiP webcam bubbles if needed) into `{FOLDER_PATH}/assets/`.
+   - Keep the best 1–6 non-redundant visuals in `{FOLDER_PATH}/assets/` and write `{FOLDER_PATH}/assets/media-guide.md` mapping each file to its visual description and recommended placement across channels.
+   - **Graceful fallback:** If the input is a plain text idea with no media source, or if fetching/extraction yields no usable images, record why and proceed cleanly with pure vector SVG visuals.
+4. **Run all stages** sequentially (Stages 1 through 8).
 
 ---
 
@@ -238,11 +256,15 @@ If the user provides a topic or idea:
 - **Dimensions:** 1200 × 627 px (1.91:1 widescreen).
 - **Safe zone:** Keep all critical content in the **center 1000 × 500 px** (corners cropped on mobile previews).
 - **Hero text:** Core insight extracted from Stage 1 (6–12 words), wrapped into 2–3 lines.
+- **Source Image Integration (When `assets/` Has Visuals):** Embed the strongest non-badge source visual (architecture diagram, UI screenshot, chart, or face-free video frame) from `{FOLDER_PATH}/assets/` inside the safe zone using a framed split-showcase layout (see [references/source-media.md](references/source-media.md)):
+  - Use SVG 2 `href="assets/<filename>"` (never unnamespaced `xlink:href`), rounded `<clipPath>`, subtle border stroke, and `preserveAspectRatio="xMidYMid meet"` for diagrams/UI (or `slice` for hero photos).
+  - Verify `cover.svg` renders cleanly with `magick` or browser preview so the embedded image loads without clipping.
+  - When no usable source images exist, use a pure vector SVG visual composition.
 - **Branding:** Subtle `@devengoratela` handle in bottom-left or corner. No author photo. No AI tool logos.
 - **Validation:** Must parse cleanly with Python `xml.etree.ElementTree`.
 
 #### Companion Prompt (`cover-prompt.md`)
-Detailed prompt for Midjourney, DALL-E 3, or Flux with dimensions, style, color palette, typography guidelines, and do-not-include list.
+Detailed prompt for Midjourney, DALL-E 3, or Flux with dimensions, style, color palette, typography guidelines, and do-not-include list (referencing the extracted source visual subject if one was used).
 
 ---
 
@@ -281,9 +303,17 @@ Stage 4 invokes the `carousel-creator` skill via a general-purpose subagent to g
 
 #### Delegation Rules
 - Pass pre-collected intake: topic, key points, tone, platform (LinkedIn/Instagram), handle (`@devengoratela`), target audience.
-- Direct output to the target folder `{FOLDER_PATH}`.
+- **Pass extracted source images:** If `{FOLDER_PATH}/assets/` contains images (read `assets/media-guide.md`), pass every curated image path (`../assets/<filename>` relative to `slides/`), dimensions, and visual description to `/carousel-creator`. Instruct it to **embed these real visuals directly into the relevant value, architecture, or demo slides** using rounded `<clipPath>` frames (`preserveAspectRatio="xMidYMid meet"` for diagrams/UI/code, `slice` for hero photos) and SVG 2 `href="../assets/..."`.
+- **Mandate abundant, topic-relevant motion graphics in the Hyperframes video (`{slug}-hyperframes.mp4`):** Explicitly instruct `/carousel-creator` not to settle for a bare Ken Burns zoom + progress bar. Every slide/beat in the Hyperframes composition must include **multiple synchronized, content-relevant GSAP motion graphics**, such as:
+  - **Animated workflow/architecture connectors:** Step-by-step glowing node highlights and animated `strokeDashoffset` flow arrows for pipelines, agents, or processes.
+  - **Source screenshot/diagram callouts:** Animated bounding boxes, focus rings, pointer arrows, and floating label pills calling out key UI/code/diagram regions on embedded `assets/` images.
+  - **Dynamic stat counters & chart fills:** Animated number roll-ups (`0 → 87%`), progress rings, and bar fills for metrics or benchmarks.
+  - **Staggered card, checklist & code reveals:** Sequential item entrances, `✓` / `✕` badge pops, terminal/code line-highlight sweeps, and floating command/status pills timed to the 5.0s slide window.
+  - **Kinetic typography & micro-accents:** Highlighter marker sweeps behind key words, animated underlines, section context badges (`STEP 01`, `PRO TIP`), and subtle ambient grid/glow parallax — keeping the bottom caption zone (`bottom: 120px–220px`) unobstructed and maintaining `>= 4.5:1` contrast.
+  - Render via a custom/extended Hyperframes `index.html` + GSAP timeline (`npx -y hyperframes render`) whenever needed so all per-slide motion graphics appear in `{slug}-hyperframes.mp4` (while preserving the `5.0s` constant per-slide pace).
+- Direct output to the target folder `{FOLDER_PATH}` and ensure `{FOLDER_PATH}/assets/` is preserved intact (if a video was already extracted in Step 0, instruct `/carousel-creator` to use the extracted `assets/` images directly rather than pausing for a duplicate pre-edit prompt).
 - If timestamp drift creates a separate minute folder, move all files into `{FOLDER_PATH}` and clean up the extra folder.
-- Ensure all carousel deliverables (`slides/`, `caption.md`, `.pdf`, `.mp4`, `-hyperframes.mp4`) reside in `{FOLDER_PATH}`.
+- Ensure all carousel deliverables (`slides/`, `caption.md`, `.pdf`, `.mp4`, `-hyperframes.mp4`) and `assets/` reside in `{FOLDER_PATH}`.
 
 ---
 
@@ -387,7 +417,7 @@ If you found this useful:
   - **Above the fold (first 2–3 lines):** Keyword-rich summary and hook visible before clicking "...more".
   - **What's covered:** Bulleted summary of the video content.
   - **Timestamps / Chapter Placeholders:** Realistic chapter breakdown starting at `00:00`.
-  - **Links & Resources:** Placeholders for tools mentioned, community link, and website.
+  - **Links & Resources:** Include the input article or GitHub repo URL (if provided) alongside placeholders for community link and website.
   - **About section:** Brief bio for Deven Goratela.
 - **Tags:** 15–20 comma-separated SEO tags for direct copy-paste into YouTube Studio.
 - **Zero markdown syntax:** No `**bold**`, no `#` headings in the copyable blocks.
@@ -476,14 +506,15 @@ Each stage consumes the previous stages' output:
 
 | Stage | Reads | Writes |
 |---|---|---|
-| **1. LinkedIn** | Input topic, key points, tone | `linkedin-post.md` |
-| **2. Cover** | `linkedin-post.md` (core insight + category) | `cover.svg`, `cover-prompt.md` |
-| **3. Skool** | `linkedin-post.md` (full post) | `skool-post.md` |
-| **4. Carousel** | Pre-collected intake + target folder | `slides/`, `caption.md`, exports |
+| **0. Intake & Media** | Input topic/URL/repo/video or existing folder | `{FOLDER_PATH}/assets/*`, `assets/media-guide.md` *(when images available)* |
+| **1. LinkedIn** | Input topic, key points, tone, `assets/media-guide.md` | `linkedin-post.md` |
+| **2. Cover** | `linkedin-post.md`, `assets/*` (best hero/diagram) | `cover.svg`, `cover-prompt.md` |
+| **3. Skool** | `linkedin-post.md`, `assets/media-guide.md` | `skool-post.md` |
+| **4. Carousel** | Pre-collected intake, `assets/*`, target folder | `slides/`, `caption.md`, exports |
 | **5. Instagram** | `linkedin-post.md` (hook & body) | `instagram-post.md` |
-| **6. Twitter** | `linkedin-post.md` & `skool-post.md` | `twitter-post.md` |
-| **7. YouTube** | `linkedin-post.md` (breakdown & takeaways) | `youtube.md` |
-| **8. Facebook** | `linkedin-post.md` (story & insights) | `facebook-post.md` |
+| **6. Twitter** | `linkedin-post.md` & `skool-post.md`, `assets/media-guide.md` | `twitter-post.md` |
+| **7. YouTube** | `linkedin-post.md`, source URL (if any) | `youtube.md` |
+| **8. Facebook** | `linkedin-post.md`, `assets/media-guide.md` | `facebook-post.md` |
 
 *When running in Mode A (Existing Folder), missing stages read whichever files already exist in the folder as their source context.*
 
@@ -498,16 +529,23 @@ Before completing execution, verify:
 - [ ] NO outer code block fences (` ```markdown `) wrapping any output file
 - [ ] All deliverables are saved in the correct target folder
 
+**Source Media Inclusion (When Input Is/References Article, GitHub Repo, or Video):**
+- [ ] Attempted extraction of real visuals from the input article, GitHub repo, or video (no fabricated screenshots)
+- [ ] Filtered out badges, tracking pixels, icons, avatars, and talking-head/webcam faces
+- [ ] Valid curated images saved in `{FOLDER_PATH}/assets/` with `assets/media-guide.md` (or logged gracefully if none available)
+- [ ] Available source images embedded in `cover.svg` and `/carousel-creator` `slides/` with valid SVG 2 `href` paths that rasterize cleanly
+- [ ] Post `.md` files remain 100% clean copy-paste text (no `![alt](path)` markdown image syntax inside post bodies)
+
 **Folder Continuation (If folder input was provided):**
-- [ ] Existing files were detected and preserved without being overwritten
+- [ ] Existing files and `assets/` were detected and preserved without being overwritten
 - [ ] Context was accurately extracted from existing files
 - [ ] All previously missing channels were generated into the existing folder
 
 **Channel-Specific Checks:**
 - [ ] **LinkedIn (`linkedin-post.md`):** Hook <8 words, punchy re-hook, emojis at sentence ends, soft CTA, ♻️ Repost + ➕ Follow lines, 3–5 hashtags, no markdown
-- [ ] **Cover (`cover.svg` & `cover-prompt.md`):** 1200×627 SVG validates with XML parser, central 1000×500 safe zone, `@devengoratela` branding, prompt file created
+- [ ] **Cover (`cover.svg` & `cover-prompt.md`):** 1200×627 SVG validates with XML parser, central 1000×500 safe zone, source visual embedded if available, `@devengoratela` branding, prompt file created
 - [ ] **Skool (`skool-post.md`):** 30–40% shorter than LinkedIn, casual peer tone, no hashtags, ends with bold/prominent closing question, no markdown
-- [ ] **Carousel:** ≥5 SVG slides in `slides/`, `caption.md`, PDF, MP4, and Hyperframes MP4 all located in the target folder
+- [ ] **Carousel & Hyperframes Video:** ≥5 SVG slides in `slides/` (embedding source images from `assets/` where available), `caption.md`, PDF, MP4, and Hyperframes MP4 all located in the target folder; Hyperframes video includes abundant, topic-relevant motion graphics per slide (animated connectors, stat roll-ups, screenshot callout highlights, staggered reveals, kinetic text accents) without obscuring captions or speeding up the 5.0s/slide pace
 - [ ] **Instagram (`instagram-post.md`):** Hook <10 words, clean line breaks, emoji bullets, save/share CTA, 10–15 hashtags at bottom, no markdown
 - [ ] **Twitter (`twitter-post.md`):** Single tweet (<280 chars) AND full numbered thread (`1/` to `N/`), follow + repost CTA, no markdown
 - [ ] **YouTube (`youtube.md`):** 3 title options (<60 chars), description with hook, chapters/timestamps placeholder, links, tags, no markdown
@@ -520,15 +558,16 @@ Before completing execution, verify:
 After completing the pipeline:
 
 1. Confirm the target folder path (`YYYYMMDD-HHMM/` or the existing folder).
-2. Print a clean summary table listing all generated files and their status (Newly Generated vs Previously Existing).
-3. Provide quick usage guidance for the creator:
-   - **LinkedIn**: Ready to paste into LinkedIn feed.
+2. Print a clean summary table listing all generated files (including `assets/*` and `assets/media-guide.md` if extracted) and their status (Newly Generated vs Previously Existing).
+3. If source images were extracted into `assets/`, summarize which image(s) are embedded in `cover.svg` and `slides/`, and which image file(s) to attach when posting to LinkedIn, Skool, Twitter/X (including specific thread tweets), Facebook, and Instagram. If no usable images were available from the input, note that pure vector visuals were used.
+4. Provide quick usage guidance for the creator:
+   - **LinkedIn**: Ready to paste into LinkedIn feed (attach recommended image from `assets/` or upload `{slug}.pdf` carousel).
    - **Cover**: SVG ready to view or edit; prompt ready for Midjourney/DALL-E.
-   - **Skool**: Ready to post in the community discussion.
+   - **Skool**: Ready to post in the community discussion (attach recommended screenshot/diagram from `assets/`).
    - **Carousel**: SVG slides and PDF/MP4 ready to upload.
    - **Instagram**: Caption and hashtags ready to paste with Reel/Carousel.
-   - **Twitter / X**: Standalone tweet or numbered thread ready to post.
+   - **Twitter / X**: Standalone tweet or numbered thread ready to post (attach mapped visuals from `assets/media-guide.md`).
    - **YouTube**: Titles, timestamps, description, and tags ready for YouTube Studio.
-   - **Facebook**: Ready to post to profile, page, or group.
+   - **Facebook**: Ready to post to profile, page, or group (attach recommended image from `assets/`).
 
 **Do NOT ask for permission between stages.** Run all required stages to completion in a single pass.

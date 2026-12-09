@@ -84,9 +84,11 @@ Supporting reference files are **not loaded automatically** — they load only w
 
 ### content-pipeline
 - Multi-platform package: LinkedIn, Instagram, Twitter, YouTube, Facebook, Skool, Cover Image, and Carousel
-- Accepts either a topic/idea (generates full suite in `YYYYMMDD-HHMM/`) OR an existing folder path (detects existing files, extracts context, and generates only missing channels into that folder)
+- Accepts a topic/idea, article URL, GitHub repo URL/path, video file/URL (generates full suite in `YYYYMMDD-HHMM/`) OR an existing folder path (detects existing files, extracts context, and generates only missing channels into that folder)
+- Source-First Visual Inclusion: when given or referencing an article, GitHub repo, or video, always attempts to extract real diagrams, screenshots, and face-free video frames into `assets/` (`assets/media-guide.md`) via `references/source-media.md`, embeds them into `cover.svg` and Stage 4 carousel slides, and falls back gracefully to pure SVG if none are available
+- Hyperframes Motion Graphics: Stage 4 instructs `/carousel-creator` to layer abundant, topic-relevant GSAP motion graphics across every slide in `{slug}-hyperframes.mp4` (animated connectors, screenshot callout highlights, stat roll-ups, staggered reveals, kinetic accents) while keeping the `5.0s`/slide constant pace
 - Strict Zero Extra Markdown rule: No `**bold**`, `*italic*`, `###`, `---`, or `[links](url)` in copyable post bodies; files must be 100% clean copy-paste ready for native feeds without code fences
-- Outputs: `linkedin-post.md`, `cover.svg` + `cover-prompt.md`, `skool-post.md`, `instagram-post.md`, `twitter-post.md` (standalone tweet + thread), `youtube.md` (3 titles, description with timestamps, tags), `facebook-post.md`, and carousel (`slides/`, `caption.md`, `.pdf`, `.mp4`) via `/carousel-creator` subagent
+- Outputs: `assets/*` (when source media available), `linkedin-post.md`, `cover.svg` + `cover-prompt.md`, `skool-post.md`, `instagram-post.md`, `twitter-post.md` (standalone tweet + thread), `youtube.md` (3 titles, description with timestamps, tags), `facebook-post.md`, and carousel (`slides/`, `caption.md`, `.pdf`, `.mp4`) via `/carousel-creator` subagent
 - CTA tone (urgent/educational/inspirational) is inferred and applied consistently across all channels
 
 ### raw-video-editor
@@ -113,7 +115,7 @@ Supporting reference files are **not loaded automatically** — they load only w
 - `carousel-creator` → `YYYYMMDD-HHMM/` in current directory
 - `codebase-to-demo` → `<project-name>-demo.html` in current directory
 - `codebase-to-course` → `<project-name>-course.html` in current directory
-- `content-pipeline` → `YYYYMMDD-HHMM/` (or existing folder) containing `linkedin-post.md`, `cover.svg`, `cover-prompt.md`, `skool-post.md`, `instagram-post.md`, `twitter-post.md`, `youtube.md`, `facebook-post.md`, plus `slides/`, `caption.md`, and carousel exports (`.pdf`, `.mp4`, `-hyperframes.mp4`) from Stage 4
+- `content-pipeline` → `YYYYMMDD-HHMM/` (or existing folder) containing `assets/` (when source media available), `linkedin-post.md`, `cover.svg`, `cover-prompt.md`, `skool-post.md`, `instagram-post.md`, `twitter-post.md`, `youtube.md`, `facebook-post.md`, plus `slides/`, `caption.md`, and carousel exports (`.pdf`, `.mp4`, `-hyperframes.mp4`) from Stage 4
 - `frontend-slides` → single `.html` file in current directory
 - `excalidraw-diagram` → `.excalidraw` file in current directory
 - `remotion-generator` → `YYYYMMDD-HHMM-video.mp4` in current directory
