@@ -2,4 +2,8 @@
 2026*/slides/*.svg
 *.html
 !youtube-video-generator/scripts/*.html
+!course-video-lesson/assets/*.html
 *.svg
+!course-video-lesson/assets/profiles/**/*.svg
+__pycache__/
+*.pyc

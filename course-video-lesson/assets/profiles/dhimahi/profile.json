@@ -1,0 +1,36 @@
+{
+  "company": "Dhīmahi Technolabs",
+  "website": "dhimahitechnolabs.com",
+  "handle": "@devengoratela",
+  "brand_color": "#215b6f",
+  "logo": "logo.svg",
+  "photo": "photo.jpg",
+  "socials": [
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/in/devengoratela"
+    ],
+    [
+      "YouTube",
+      "https://www.youtube.com/@devengoratela"
+    ],
+    [
+      "Instagram",
+      "https://www.instagram.com/devengoratela"
+    ]
+  ],
+  "chars_per_second": 15.3,
+  "intro_seconds": {
+    "16:9": 45,
+    "9:16": 30
+  },
+  "disclaimer": "Independent study material. Not affiliated with or endorsed by Anthropic.",
+  "tts": {
+    "service": "voicebox",
+    "url": "http://127.0.0.1:17493",
+    "app": "Voicebox",
+    "voice": "Deven",
+    "engine": "chatterbox",
+    "device": "cpu"
+  }
+}

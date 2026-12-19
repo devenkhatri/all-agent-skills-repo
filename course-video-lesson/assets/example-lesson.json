@@ -1,0 +1,208 @@
+{
+ "course": {
+  "name": "Claude Certified Architect, Foundations",
+  "code": "CCAR-F",
+  "domain": "Domain 1: Agentic Architecture & Orchestration"
+ },
+ "lesson": {
+  "id": "0.0",
+  "title": "Example Lesson"
+ },
+ "say": {
+  "stop_reason": "stop reason",
+  "tool_use": "tool use"
+ },
+ "videos": [
+  {
+   "name": "full",
+   "label": "Full lesson",
+   "format": "16:9",
+   "end_line": "See you in the next lesson",
+   "youtube": {
+    "title": "Example full lesson",
+    "description": "One or two paragraphs about the lesson.",
+    "hashtags": "#Example"
+   },
+   "slides": [
+    {
+     "type": "bullets",
+     "chapter": "Objectives",
+     "kicker": "Lesson 0.0",
+     "title": "By the end, you can",
+     "items": [
+      "Do one thing",
+      "Do another"
+     ],
+     "narration": "You can do one thing. You can also do another.",
+     "cues": [
+      "do one thing",
+      "also do another"
+     ]
+    },
+    {
+     "type": "flow",
+     "chapter": "The idea",
+     "title": "One request",
+     "nodes": [
+      "You",
+      "Model",
+      "Answer"
+     ],
+     "narration": "You send a request and get an answer."
+    },
+    {
+     "type": "grid",
+     "title": "Four tools",
+     "items": [
+      "alpha",
+      "beta",
+      "gamma",
+      "delta"
+     ],
+     "narration": "Here are four tools."
+    },
+    {
+     "type": "loop",
+     "title": "Four moves",
+     "steps": [
+      "1 Send",
+      "2 Inspect",
+      "3 Run",
+      "4 Return"
+     ],
+     "hub": "stop_reason",
+     "narration": "Send, inspect, run and return."
+    },
+    {
+     "type": "turns",
+     "title": "One turn",
+     "rows": [
+      {
+       "who": "user",
+       "text": "Where is my order?"
+      },
+      {
+       "who": "assistant",
+       "text": "lookup_order",
+       "badge": "tool_use",
+       "tone": "ai"
+      }
+     ],
+     "narration": "The user asks and the model requests a tool."
+    },
+    {
+     "type": "code",
+     "title": "The check",
+     "code": [
+      "if (response.stop_reason !== \"tool_use\") return response;"
+     ],
+     "cards": [
+      {
+       "label": "Why",
+       "text": "One signal decides",
+       "tone": "good"
+      }
+     ],
+     "narration": "This line decides whether to leave."
+    },
+    {
+     "type": "trap",
+     "chapter": "Exam traps",
+     "kicker": "Exam trap 1 of 1",
+     "title": "Text means done",
+     "code": "if (hasText) break;",
+     "why": "A final answer is text",
+     "right": "Read the stop reason",
+     "narration": "It is tempting, but wrong."
+    },
+    {
+     "type": "question",
+     "chapter": "Questions",
+     "kicker": "Scenario question",
+     "title": "Pause and choose",
+     "question": "What decides the loop?",
+     "options": [
+      [
+       "A",
+       "The words"
+      ],
+      [
+       "B",
+       "stop_reason"
+      ]
+     ],
+     "answer": "B",
+     "narration": [
+      "What decides the loop? A, the words. B, stop_reason.",
+      {
+       "pause": 3
+      },
+      "The answer is B."
+     ]
+    },
+    {
+     "type": "cards",
+     "chapter": "Key takeaways",
+     "title": "Remember",
+     "cards": [
+      {
+       "text": "One signal drives the loop"
+      }
+     ],
+     "narration": "One signal drives the loop."
+    }
+   ],
+   "intro": "Hook the viewer with the problem this video solves, in your own voice. Then say what they will take away."
+  },
+  {
+   "name": "short",
+   "label": "Short",
+   "format": "9:16",
+   "end_line": "Watch the full lesson",
+   "end_narration": "Watch the full lesson.",
+   "youtube": {
+    "title": "Example short #Shorts",
+    "description": "A short.",
+    "hashtags": "#Shorts"
+   },
+   "slides": [
+    {
+     "type": "loop",
+     "title": "Four moves",
+     "steps": [
+      "1 Send",
+      "2 Inspect",
+      "3 Run",
+      "4 Return"
+     ],
+     "hub": "stop_reason",
+     "narration": "Send, inspect, run and return."
+    },
+    {
+     "type": "question",
+     "title": "Pause and choose",
+     "question": "What decides the loop?",
+     "options": [
+      [
+       "A",
+       "The words"
+      ],
+      [
+       "B",
+       "stop_reason"
+      ]
+     ],
+     "answer": "B",
+     "narration": [
+      "What decides the loop?",
+      {
+       "pause": 3
+      },
+      "The answer is B."
+     ]
+    }
+   ],
+   "intro": "Hook the viewer with the problem this video solves, in your own voice. Then say what they will take away."
+  }
+ ]
+}

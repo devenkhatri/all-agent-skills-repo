@@ -1,0 +1,11 @@
+
+#stage{width:1080px;height:1920px}section{padding:340px 70px 300px;gap:30px}.kick{font-size:30px}h1{font-size:72px}
+.row,.card,.turn{font-size:44px;max-width:940px}.tight{font-size:40px;padding:20px 30px}.card b{font-size:32px}.note{font-size:40px}
+.flow{flex-direction:column;align-items:stretch;gap:14px}.flow i{transform:rotate(90deg);text-align:center}.node{font-size:48px}
+.grid,.five{grid-template-columns:940px;gap:22px}.tool{font-size:46px;padding:36px}
+pre{font-size:30px;max-width:940px}.loop{margin:60px 0 0 60px}
+.turn{flex-wrap:wrap;gap:12px 24px}.turn span:not(.badge){flex:1 1 100%}
+.quiz h1{font-size:54px}.q{font-size:42px}.opt{font-size:40px;padding:26px 30px;max-width:940px}.timer{width:940px}
+.title .cert{font-size:60px;max-width:900px}.title h1{font-size:84px}.title .dom{max-width:860px}.end h1{font-size:68px}
+#me{top:90px;bottom:auto;right:70px;width:200px;height:200px}
+.shot,.shot img{max-width:940px}.shot img{max-height:1000px}.shot p{font-size:28px}

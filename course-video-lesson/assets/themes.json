@@ -1,0 +1,8 @@
+{
+  "navy":     {"bg1": "#1d2b53", "bg2": "#0b1022", "code": "#05081a", "accent": "#ffb454", "good": "#4fd1c5", "muted": "#9fb0d9", "doc": "#215b6f", "doc_light": "#7cc0ba"},
+  "forest":   {"bg1": "#17402f", "bg2": "#08170f", "code": "#040d08", "accent": "#f2c14e", "good": "#6ee7a0", "muted": "#a7c4b3", "doc": "#1f6b47", "doc_light": "#83c5a3"},
+  "plum":     {"bg1": "#3d2352", "bg2": "#160b21", "code": "#0d0614", "accent": "#ffc857", "good": "#6fe3d6", "muted": "#c0acd4", "doc": "#63357f", "doc_light": "#b497c9"},
+  "graphite": {"bg1": "#333a42", "bg2": "#111418", "code": "#080a0c", "accent": "#ffd23f", "good": "#5ecbff", "muted": "#b3bdc7", "doc": "#3a4a5a", "doc_light": "#9aadbd"},
+  "ocean":    {"bg1": "#0f4257", "bg2": "#04161f", "code": "#020c12", "accent": "#ffb86b", "good": "#72f1b8", "muted": "#9fc3d1", "doc": "#0d5c75", "doc_light": "#74bdd1"},
+  "wine":     {"bg1": "#4a1f35", "bg2": "#1a0912", "code": "#10050b", "accent": "#ffcf5c", "good": "#7ddfc3", "muted": "#d0adbd", "doc": "#7a2e50", "doc_light": "#cf95ae"}
+}
