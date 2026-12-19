@@ -43,7 +43,8 @@ def body(s):
         if f.parent != lesson / "shots" or not f.is_file(): raise SystemExit(f"screenshot {s['image']}: put the file in the lesson's shots/ folder")
         mime = "jpeg" if f.suffix.lower() in (".jpg", ".jpeg") else f.suffix.lower()[1:]
         note = " · ".join(x for x in (s.get("caption"), "Source: " + sources.get(f.name, "")) if x)
-        return f'<div class="s shot"><img src="data:image/{mime};base64,{base64.b64encode(f.read_bytes()).decode()}" alt=""><p>{note}</p></div>'
+        wide = " wide" if s.get("wide") else ""
+        return f'<div class="s shot{wide}"><img src="data:image/{mime};base64,{base64.b64encode(f.read_bytes()).decode()}" alt=""><p>{note}</p></div>'
     if t == "question":
         return f'<p class="q">{s["question"]}</p>' + "".join(f'<div class="opt{" right" if k in s["answer"] else ""}"><b>{k}</b>{v}</div>' for k, v in s["options"]) + '<div class="timer"></div>'
     raise SystemExit(f"unknown slide type: {t}")

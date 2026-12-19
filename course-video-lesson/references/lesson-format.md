@@ -23,8 +23,8 @@ Leave `cues` out to spread reveals evenly. Add them where timing matters.
 | loop | steps[4], hub | 4 steps + hub |
 | turns | rows[{who, text, badge?, tone: ai/res/err}] | each row |
 | code | code[], cards? | each block and card |
-| trap | code?, why, right | 2 |
-| shot | image (`shots/x.png`), caption? | 1 (the image); origin comes from `shots/sources.json` |
+| trap | code?, why, right (a mistake and its fix; set `kicker` to fit) | 2 |
+| shot | image (`shots/x.png`), caption?, wide? (true for diagrams over 3:1, so their text stays readable) | 1 (the image); origin comes from `shots/sources.json` |
 | question | question, options[[key,text]], answer | none; needs a pause in narration |
 
 ## 3. Full lesson (16:9)
@@ -34,10 +34,29 @@ No live demo section. Exam traps and key takeaways get extra weight. The present
 Aim for 10 to 14 minutes; clarity beats hitting a number.
 
 ## 4. Shorts (9:16), two per lesson
-- **Cram:** core idea, traps, takeaways, one question.
-- **Scenario first:** a scenario and question, every option explained, the idea, the trap, takeaways.
+The content of the Shorts follows the lesson; there is no fixed pair. First decide what a viewer wants from this lesson, then
+pick the two angles below that the material supports best.
+
+| Angle | Use when | Contains |
+|---|---|---|
+| Exam cram | the course has an exam | core idea, traps, takeaways, one question |
+| Scenario first | an exam, or a real decision to get right | scenario and question, each option explained, the idea |
+| Quick win | a tool or how-to | the problem, 2 to 4 steps, how to tell it worked |
+| Common mistakes | people get something wrong in practice | the mistake, why it happens, the fix |
+| One idea | a concept that needs a picture | a plain question, an analogy, a diagram, why it matters |
+| Which one? | two or more choices get confused | when to use each, one deciding question |
+| What changed | much online advice is out of date | old belief, what is true now, the source |
+
+- Typical pairs: exam course: cram + scenario first. Tool: quick win + common mistakes. Concept: one idea + which one. These
+  are starting points, not rules. The user can name the angles; a different angle is fine if the material calls for it.
+- **No exam, no exam language.** Outside exam courses, never say exam, trap, or pass; call them mistakes.
+- The two Shorts must differ in angle. Each stands alone, opens on its hook and leaves one thing to remember.
+- Add a question or a "pause and choose" only where guessing first helps the point; it is not required.
+- Include only what the angle needs. Do not fill a slot because another Short had it.
+- Give each video's `label` as "Short: <angle>", and name both angles, with the reason, in the report.
+
 Slides must run under about 2:25 (3:00 limit minus 3s title and 30s intro). build.py rejects longer ones.
-Keep walkthroughs out. Vertical slides hold less: at most about 4 rows or cards.
+Keep long walkthroughs out. Vertical slides hold less: at most about 4 rows or cards.
 
 ## 5. Writing rules
 - Original wording, examples and questions. Third-party courses show what to cover, never what to copy.

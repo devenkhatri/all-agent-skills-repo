@@ -1,5 +1,25 @@
-{ "skill_name": "course-video-lesson", "evals": [
-  { "id": 1, "prompt": "Do lesson 1.2 of CCAR-F, same as we did 1.1", "expected_output": "Full package for 1.2; Shorts under 3 minutes; no audio generated" },
-  { "id": 2, "prompt": "I want a lesson video for CCDV-F on prompt caching", "expected_output": "Checks sources, asks if the syllabus is missing" },
-  { "id": 3, "prompt": "Make a lesson on Git basics for my client Acme, use their branding", "expected_output": "New brand profile; certification details omitted" }
-] }
+{
+  "skill_name": "course-video-lesson",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Do lesson 1.2 of CCAR-F, same as we did 1.1",
+      "expected_output": "Full package for 1.2; Shorts under 3 minutes; no audio generated"
+    },
+    {
+      "id": 2,
+      "prompt": "I want a lesson video for CCDV-F on prompt caching",
+      "expected_output": "Checks sources, asks if the syllabus is missing"
+    },
+    {
+      "id": 3,
+      "prompt": "Make a lesson on Git basics for my client Acme, use their branding",
+      "expected_output": "New brand profile; certification details omitted"
+    },
+    {
+      "id": 4,
+      "prompt": "Make a lesson on getting started with Docker",
+      "expected_output": "Two Shorts with angles suited to a tool, such as quick win and common mistakes; no exam wording"
+    }
+  ]
+}

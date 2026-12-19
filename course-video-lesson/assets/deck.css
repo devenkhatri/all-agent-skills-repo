@@ -42,3 +42,4 @@ code{font-family:ui-monospace,Menlo,monospace;color:#4fd1c5}
 .title .cert{font-size:58px;font-weight:700;max-width:1500px;line-height:1.2}.title .dom{font-size:40px;color:#9fb0d9}.title .les{font-size:36px;color:#ffb454;letter-spacing:4px;margin-top:30px}.title h1{font-size:96px;margin:0}
 .end h1{margin:20px 0 0}.end .site{font-size:52px;color:#7cc0ba}body:has(.title.on) #me,body:has(.end.on) #me{display:none}
 .shot{max-width:1470px}.shot img{display:block;max-width:1470px;max-height:650px;border-radius:16px;border:3px solid #4fd1c5}.shot p{font-size:24px;color:#9fb0d9;margin-top:12px}
+.shot.wide,.shot.wide img{max-width:1700px}.shot.wide img{width:1700px}

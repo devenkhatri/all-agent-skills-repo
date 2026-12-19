@@ -38,7 +38,8 @@ The single exception: if the official syllabus or sample material for a course i
    Match earlier lessons' style and numbering.
 2. **Research** using `references/guide-and-research.md`. While researching, list the screens worth showing and capture them
    into `<lesson>/shots/`; open each image and check it is legible, current, and has no face.
-3. **Write** `<course folder>/course/lesson-<id>/lesson.json` (full lesson and both Shorts, each with its on-camera `intro`) using `references/lesson-format.md`.
+3. **Write** `<course folder>/course/lesson-<id>/lesson.json` (full lesson and both Shorts, each with its on-camera `intro`; choose what each Short
+   contains from the lesson's purpose, not a fixed exam pattern: see section 4 of the format) using `references/lesson-format.md`.
 4. **Write** `chapter-guide.md` beside it.
 5. **Build** everything: `scripts/make.sh <lesson_dir> [profile_dir]`. Run it in the background. Narrating a long lesson on a CPU takes a
    long time; only changed sentences are redone on a rerun. Read `references/voice.md` if the voice step fails.

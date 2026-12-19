@@ -9,3 +9,4 @@ pre{font-size:30px;max-width:940px}.loop{margin:60px 0 0 60px}
 .title .cert{font-size:60px;max-width:900px}.title h1{font-size:84px}.title .dom{max-width:860px}.end h1{font-size:68px}
 #me{top:90px;bottom:auto;right:70px;width:200px;height:200px}
 .shot,.shot img{max-width:940px}.shot img{max-height:1000px}.shot p{font-size:28px}
+.shot.wide,.shot.wide img{max-width:940px}.shot.wide img{width:940px}
